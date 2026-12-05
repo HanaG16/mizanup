@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MizanUp: Disguised learning, safety and opportunity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#F2F1ED;--card:#FFFFFF;--ink:#15140F;--mu:#5E5560;--ln:#D9D4CE;--ac:#C21F5B;--pl:#F7E3EA;--hdr:rgba(242,241,237,.86);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0B0709;--card:#1A1115;--ink:#FBEAF0;--mu:#C9A3B0;--ln:#38202A;--ac:#F08DB2;--pl:#2C1822;--hdr:rgba(11,7,9,.86)}}
+:root[data-theme="dark"]{--bg:#0B0709;--card:#1A1115;--ink:#FBEAF0;--mu:#C9A3B0;--ln:#38202A;--ac:#F08DB2;--pl:#2C1822;--hdr:rgba(11,7,9,.86)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hdr);z-index:10}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:12}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 5vw;background:var(--hdr);backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header b{font:400 24px 'Anton',Impact,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+nav{display:flex;gap:18px;overflow-x:auto;font-size:13px;font-weight:600;scrollbar-width:none}
+nav a{color:var(--mu);text-decoration:none;white-space:nowrap}nav a:hover{color:var(--ac)}
+#th{background:none;border:1px solid var(--ln);color:var(--ink);border-radius:99px;padding:6px 12px;font:600 13px inherit;cursor:pointer}
+section{padding:110px 6vw 20px;max-width:1180px;margin:auto}
+.k{font:800 12px/1 'Plus Jakarta Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac);margin-bottom:18px}
+h1{font:400 clamp(84px,24vw,280px)/.9 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+h2{font:400 clamp(40px,7vw,84px)/1 'Anton',Impact,sans-serif;text-transform:uppercase;margin-bottom:26px;max-width:14em}
+h1 span,h2 em{font:italic 400 1em 'Instrument Serif',Georgia,serif;text-transform:none;color:var(--ac)}
+p{color:var(--mu);max-width:40em}.lead{font-size:21px;color:var(--ink);margin-top:22px}
+.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding-top:60px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}.chips span{border:1px solid var(--ln);border-radius:99px;padding:6px 16px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:30px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:22px;padding:26px}
+.c h3{font:400 24px 'Anton',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:8px 0;color:var(--ink)}
+.c .n{font-weight:800;font-size:13px;letter-spacing:.12em;color:var(--ac);text-transform:uppercase}
+.c small,.src{display:block;margin-top:10px;font-size:13px;color:var(--mu)}
+.big{font:400 clamp(60px,9vw,96px)/1 'Anton',Impact,sans-serif;color:var(--ac)}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));margin-top:34px;border-top:2px solid var(--ln)}
+.tl div{padding:22px 18px 0 0;position:relative}.tl div:before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.tl b{display:block;font:400 26px 'Anton',Impact,sans-serif;text-transform:uppercase}
+.row{display:flex;gap:44px;align-items:center;flex-wrap:wrap}
+.phone{width:260px;border-radius:38px;border:2px solid var(--ln);background:var(--card);padding:22px;display:flex;flex-direction:column;gap:14px;flex:none;text-align:center}
+.dots{display:flex;gap:14px;justify-content:center}.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ac)}.dots i:nth-child(-n+2){background:var(--ac)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.keys i{font:400 22px 'Anton',sans-serif;font-style:normal;background:var(--pl);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+ul.l{list-style:none;padding:0;display:grid;gap:12px;margin-top:14px}
+ul.l li{padding-left:26px;position:relative;color:var(--mu);max-width:42em}ul.l li:before{content:"✦";position:absolute;left:0;color:var(--ac)}ul.l b{color:var(--ink)}
+.age{font-weight:800;font-size:13px;color:var(--ac)}
+.v{display:inline-block;font-weight:800;font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin-bottom:8px;background:var(--pl);color:var(--ac)}
+.ask{background:var(--pl);border:1px solid var(--ac);border-radius:24px;padding:32px;margin-top:26px}
+.ask b{font:400 28px 'Anton',Impact,sans-serif;text-transform:uppercase;color:var(--ac)}.ask p{color:var(--ink);margin-top:8px}
+.src a{color:var(--ac)}
+footer{margin-top:80px;padding:60px 6vw;text-align:center;border-top:1px solid var(--ln);color:var(--mu);font-size:14px}
+.js .rv{opacity:0;transform:translateY(24px);transition:.7s}.js .rv.in{opacity:1;transform:none}
+.avatar{--av1:#C21F5B;--av2:#F7B7CC;position:relative;isolation:isolate;overflow:hidden;width:118px;height:118px;border-radius:50%;margin:0 auto 18px;display:flex;align-items:center;justify-content:center;color:#fff;font:400 36px 'Anton',Impact,sans-serif;letter-spacing:.05em;background:radial-gradient(circle at 30% 24%,rgba(255,255,255,.7) 0 3%,transparent 4%),linear-gradient(145deg,var(--av1),var(--av2));border:3px solid var(--card);box-shadow:0 0 0 2px var(--av1),0 10px 26px color-mix(in srgb,var(--av1) 25%,transparent)}
+.avatar:before{content:"";position:absolute;z-index:-1;width:82px;height:82px;border:1px solid rgba(255,255,255,.55);border-radius:28px;transform:rotate(45deg)}
+.avatar:after{content:"✦";position:absolute;right:17px;top:12px;color:rgba(255,255,255,.9);font:18px Georgia,serif;text-shadow:0 1px 8px rgba(0,0,0,.2)}
+.team .grid .c:nth-child(2) .avatar{--av1:#3C6B78;--av2:#A9D8CF}.team .grid .c:nth-child(3) .avatar{--av1:#7650A5;--av2:#D7B8F0}.team .grid .c:nth-child(4) .avatar{--av1:#B66A24;--av2:#F2C77D}.team .grid .c:nth-child(5) .avatar{--av1:#287A5B;--av2:#A7D8A8}
+.team .c{text-align:center}.team .c h3{font-size:18px}.team .c p{font-size:14px;margin-top:4px!important}.team [contenteditable]{outline:none;border-bottom:1px dashed transparent}.team [contenteditable]:hover,.team [contenteditable]:focus{border-bottom-color:var(--ac)}
+.panel{width:min(100%,420px);border-radius:28px;border:2px solid var(--ln);background:var(--card);padding:20px;display:flex;flex-direction:column;gap:12px;flex:none}
+.panel .top{display:flex;justify-content:space-between;font-weight:800;font-size:12px;color:var(--mu)}
+.panel .q{background:var(--pl);border-radius:16px;padding:14px;font-size:14px;line-height:1.45;color:var(--ink)}
+.panel .o{border:1px solid var(--ac);border-radius:14px;padding:10px 14px;font-size:13px;color:var(--ink)}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<header><b>MizanUp</b>
+<nav><a href="#problem">Problem</a><a href="#solution">Solution</a><a href="#safety">Safety</a><a href="#inclusion">Inclusion</a><a href="#next">Next</a><a href="#team">Team Members</a></nav>
+<button id="th" type="button" aria-label="Switch light or dark theme">Theme</button></header>
+
+<section class="hero" id="top">
+<p class="k">Bruh-Enat Women’s Tech Innovation Hackathon 2026 · Her Safety, Our Innovation: Building Safer Futures</p>
+<h1>Mizan<span>Up</span></h1>
+<p class="lead">Gamified youth safety, career-unlock hub, and disguised encrypted vault protecting Ethiopian girls and young women.</p>
+<div class="grid">
+<div class="c"><span class="n">Team name</span><p>SHERISE • MizanUp team</p></div>
+<div class="c"><span class="n">Track and challenge</span><p>Digital Safety, Prevention and Youth Resilience</p></div>
+<div class="c"><span class="n">Meet the team</span><p>Five members bringing technology, design, research and leadership together. Meet everyone in the <a href="#team" style="color:var(--ac)">Team Members</a> section.</p></div>
+</div></section>
+
+<section id="problem" class="rv"><p class="k">01 · Problem and who it is for</p>
+<h2>Isolation, coercion <em>and shared-phone surveillance</em></h2>
+<div class="grid">
+<div class="c"><span class="n">1 · Who is affected</span><h3>Ethiopian schoolgirls and students</h3><p>Coercive peers and online harassers exploit academic pressure, demand phone PINs, or threaten fake accounts, while shared family devices expose visible safety apps.</p><small><b>Anonymised example:</b> a senior student withholds group lab notes unless a female classmate meets alone at 9 PM.</small></div>
+<div class="c"><span class="n">2 · Who we built it for</span><h3>High school and university youth</h3><p>Young women across elementary, high school, university and early-career tracks navigating peer pressure or digital extortion who need discreet, daily guidance.</p><small><b>Use context:</b> checked privately between classes on personal or shared mobile browsers with instant exit protection.</small></div>
+<div class="c"><span class="n">3 · Why now, why Ethiopia</span><div class="big">1 in 3</div><p>Ethiopian women experience physical or sexual violence in their lifetime (Ethiopia Demographic and Health Survey, EDHS), while youth online extortion on social platforms is rising rapidly.</p><small>Aligned with Ethiopia Personal Data Protection Proclamation No. 1321/2024 Art. 11.</small></div>
+</div></section>
+
+<section id="solution" class="rv"><p class="k">02 · Solution</p>
+<h2>Learn • Rise • Stay Safe <em>behind a passcode lock</em></h2>
+<div class="row" style="align-items:flex-start">
+<div class="panel" role="img" aria-label="Illustration of the MizanUp home screen"><div class="top"><span>MizanUp • ⚡ 50 XP</span><span>✕ EXIT (Esc)</span></div>
+<div class="q"><b>✨ Daily Power Word</b><br>Boundaries (ድንበር)<br>Decide what feels safe without guilt.</div>
+<div class="q"><b>🎬 60-Sec Plot Twist Reel</b><br>The Midnight Notes Trap</div>
+<div class="o">✓ Screenshot and alert Gender Club (+50 XP)</div>
+<div class="o">🔐 AES-GCM Vault • 📞 8335 / 7711 Helplines</div></div>
+<div class="grid" style="flex:1;min-width:260px;margin-top:0">
+<div class="c"><span class="n">1 · Main thing it does</span><h3>Gamified prevention and stealth protection</h3><p>Users play 60-second Plot Twist reels and Red Flag swipes behind a 4-digit passcode and instant Escape-key exit.</p></div>
+<div class="c"><span class="n">2 · Main thing it does</span><h3>Learn-to-unlock scholarships and careers</h3><p>Completing safety lessons earns XP keys that unlock verified STEM fellowships, paid internships and Girls’ Digital Equb circles.</p></div>
+<div class="c"><span class="n">3 · Main thing it does</span><h3>Crisis-guarded AI and encrypted local vault</h3><p>Pre-LLM distress detection routes straight to 8335/7711 human helplines, while Web Crypto encrypts private notes on-device.</p></div>
+</div></div></section>
+
+
+
+<section id="safety" class="rv"><p class="k">03 · Safety and ethics</p>
+<h2>Survivor-centred privacy <em>and responsible AI</em></h2>
+<div class="grid">
+<div class="c"><span class="n">1 · Data used (100% synthetic)</span><h3>Zero real survivor disclosures</h3><p>Every scenario, fellowship listing, anonymous club post and hotline test prompt in the MVP was authored synthetically by the team. No real case files, personal identifiers or survivor testimonies were collected or stored.</p></div>
+<div class="c"><span class="n">2 · Survivor-centred, do no harm</span><h3>Shared-device and coercion defense</h3><p>If a partner or family member inspects the phone, users trigger the ✕ EXIT button or Esc key to wipe active chat and lock behind a passcode. Stealth Flex Cards share XP achievements publicly with zero reference to abuse or safety tools.</p></div>
+<div class="c"><span class="n">3 · Privacy and confidentiality</span><h3>On-device AES-GCM and zero trace</h3><p>Volatile AI chats exist only in memory and clear immediately on exit. Saved notes are encrypted locally via Web Crypto (PBKDF2 100,000 iterations + 256-bit AES-GCM); no unencrypted personal data leaves the device.</p></div>
+<div class="c"><span class="n">4 · Responsible AI and human control</span><h3>Deterministic crisis override</h3><p>AI is limited to study and boundary-phrasing tips with a clear non-counselor disclaimer. A deterministic multilingual regex intercepts self-harm or crisis terms before any model runs, routing directly to human specialists (8335, 7711, 907, 936).</p></div>
+</div></section>
+
+<section id="inclusion" class="rv"><p class="k">04 · Inclusion</p>
+<h2>Accessibility <em>and fit for Ethiopia</em></h2>
+<div class="grid">
+<div class="c"><span class="n">1 · Accessibility tested</span><h3>Keyboard, contrast and motion support</h3><p>Tested full keyboard navigation on the 4-digit keypad, Esc quick-exit shortcut, visible focus outlines, ARIA labels and live alerts, prefers-reduced-motion disablement, and high-contrast light and dark sunset themes.</p></div>
+<div class="c"><span class="n">2 · Ethiopian languages</span><h3>4 languages + audio support</h3><p>Instant UI translation across English, አማርኛ (Amharic), Afaan Oromoo and ትግርኛ (Tigrinya), paired with one-tap audio read-aloud for Daily Power Words and voice-input support in the AI helper.</p></div>
+<div class="c"><span class="n">3 · Low-data access</span><h3>Lightweight offline-capable bundle</h3><p>Built as a single lightweight HTML bundle (under 45 KB) that runs locally in the browser without constant server round-trips, complemented by a low-bandwidth Telegram channel (@MizanUpBot) for daily Power Words.</p></div>
+<div class="c"><span class="n">4 · What users told us</span><h3>Feedback changed our sharing flow</h3><p>During prototype walkthroughs with female students (using synthetic prompts), testers warned that sharing a safety app badge on Telegram or Instagram would trigger peer stigma or family questions, so we built Stealth Flex Cards showing only neutral study XP.</p></div>
+</div></section>
+
+<section id="next" class="rv"><p class="k">05 · What is next</p>
+<h2>Roadmap, specific asks <em>and measurable impact</em></h2>
+<div class="tl">
+<div><b>Next 30 days</b><h3 style="font:400 20px 'Anton',sans-serif;text-transform:uppercase;margin:6px 0">Pilot-ready hardening</h3><p>Record native Amharic, Afaan Oromoo and Tigrinya voice clips, connect a moderated LLM endpoint behind our crisis regex, and deploy the live @MizanUpBot webhook.</p></div>
+<div><b>Next 3 months</b><h3 style="font:400 20px 'Anton',sans-serif;text-transform:uppercase;margin:6px 0">Addis school club pilot</h3><p>Launch a supervised 90-day pilot with 5 Addis Ababa high school Gender Clubs and EWLA (7711) referral focal points using anonymous Secret Box workflows.</p></div>
+<div><b>Within a year</b><h3 style="font:400 20px 'Anton',sans-serif;text-transform:uppercase;margin:6px 0">Regional youth scale</h3><p>Expand to 50,000+ young women across Addis Ababa, Oromia, Amhara and Tigray, adding Af-Soomaali support and NBE-compliant Chapa Equb rails.</p></div>
+</div>
+<div class="ask"><b>What we need: clinical review, school access and fintech mentorship</b><p>1) GBV and legal protocol validation from EWLA and licensed counselors; 2) introductions to 5 Addis Ababa secondary school gender clubs for our 90-day pilot; and 3) technical sandbox mentorship from Chapa for micro-grant and Equb payouts.</p></div>
+<div class="ask"><b>How we will know it works: 10,000+ youth</b><p>Completing at least 3 safety and career-unlock modules within 12 months, alongside verified warm-handoff response times to 7711 / 8335 helplines.</p></div>
+</section>
+
+<section id="team" class="rv team"><p class="k">06 · Team Members</p>
+<h2>The people behind <em>SHERISE</em></h2>
+<p>Meet the five people building MizanUp.</p>
+<div class="grid">
+<div class="c"><div class="avatar" role="img" aria-label="Decorative initials avatar">BZ</div><h3 contenteditable="true" spellcheck="false">Betelhem Zewude</h3><p contenteditable="true" spellcheck="false" style="margin:auto">Technical Lead</p></div>
+<div class="c"><div class="avatar" role="img" aria-label="Decorative initials avatar">HG</div><h3 contenteditable="true" spellcheck="false">Hana Getu</h3><p contenteditable="true" spellcheck="false" style="margin:auto">AI / Data Specialist</p></div>
+<div class="c"><div class="avatar" role="img" aria-label="Decorative initials avatar">NB</div><h3 contenteditable="true" spellcheck="false">Nuhamin Birhane</h3><p contenteditable="true" spellcheck="false" style="margin:auto">UI / UX Designer</p></div>
+<div class="c"><div class="avatar" role="img" aria-label="Decorative initials avatar">KW</div><h3 contenteditable="true" spellcheck="false">Kalkidan Wondimagnehu</h3><p contenteditable="true" spellcheck="false" style="margin:auto">Co-Technical Lead</p></div>
+<div class="c"><div class="avatar" role="img" aria-label="Decorative initials avatar">NF</div><h3 contenteditable="true" spellcheck="false">Nardos Fekadu</h3><p contenteditable="true" spellcheck="false" style="margin:auto">Researcher</p></div>
+</div>
+</section>
+
+<footer><b style="font:400 28px 'Anton',sans-serif;text-transform:uppercase;color:var(--ink)">MizanUp</b><br>Her Safety, Our Innovation: Building Safer Futures<br>SHERISE · Bruh-Enat Women’s Tech Innovation Hackathon 2026</footer>
+
+<script>
+document.documentElement.classList.add('js');setTimeout(function(){document.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},1500);
+var r=document.documentElement;
+document.getElementById('th').onclick=function(){var d=r.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.setAttribute('data-theme',d==='dark'?'light':'dark')};
+var bar=document.getElementById('bar');
+addEventListener('scroll',function(){var h=r.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%'},{passive:true});
+var els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.08});els.forEach(function(e){io.observe(e)})}else{els.forEach(function(e){e.classList.add('in')})}
+</script>
+</body>
+</html>
